@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Skeleton } from '@/components/ui/skeleton';
-import { pieceSetMutations } from '@/features/piece-sets';
+import { pieceSetMutations, pieceSetUtils } from '@/features/piece-sets';
 import { piecesHooks } from '@/features/pieces';
 import { platformHooks } from '@/hooks/platform-hooks';
 import { AdminControl, adminControl } from '@/lib/admin-control';
@@ -26,7 +26,6 @@ import { cn } from '@/lib/utils';
 import { pieceSetInclusionUtils } from './piece-set-inclusion-utils';
 import {
   PieceSetProjectsSheet,
-  summarizeProjects,
   usePieceSetAssignedProjects,
 } from './piece-set-projects-sheet';
 import {
@@ -60,7 +59,9 @@ export const PieceSetSettings = ({ pieceSet }: { pieceSet: PieceSet }) => {
             projectsLoading ? (
               <Skeleton className="h-4 w-40" />
             ) : (
-              summarizeProjects(projects)
+              pieceSetUtils.summarizeProjectNames(
+                projects.map((project) => project.displayName),
+              )
             )
           }
         >
