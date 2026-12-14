@@ -17,10 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { pieceSetMutations, pieceUsageQueries } from '@/features/piece-sets';
 
 import { pieceSetInclusionUtils } from './piece-set-inclusion-utils';
-import {
-  summarizeProjects,
-  usePieceSetAssignedProjects,
-} from './piece-set-projects-sheet';
+import { usePieceSetAssignedProjects } from './piece-set-projects-sheet';
 
 export function RemovePieceFromSetDialog({
   open,
@@ -104,9 +101,15 @@ function RemovePieceFromSetContent({
         </DialogTitle>
         {!isLoadingProjects && projects.length > 0 && (
           <DialogDescription>
-            {projects.length <= 2
+            {projects.length === 1
               ? t('{projects} will lose {piece}.', {
-                  projects: summarizeProjects(projects),
+                  projects: projects[0].displayName,
+                  piece: pieceDisplayName,
+                })
+              : projects.length === 2
+              ? t('{first} and {second} will lose {piece}.', {
+                  first: projects[0].displayName,
+                  second: projects[1].displayName,
                   piece: pieceDisplayName,
                 })
               : t('projectsWillLosePiece', {
